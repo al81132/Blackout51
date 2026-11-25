@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2068095384924909791}
   - component: {fileID: 8771851739645197460}
   - component: {fileID: 468307104235969808}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Jogador
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,7 +148,7 @@ GameObject:
   - component: {fileID: 7340482571347502480}
   - component: {fileID: 166227159720138293}
   - component: {fileID: 574877982765868208}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CameraJogador
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
