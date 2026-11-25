@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2068095384924909791}
   - component: {fileID: 8771851739645197460}
   - component: {fileID: 468307104235969808}
+  - component: {fileID: -6602109067151412367}
   m_Layer: 3
   m_Name: Jogador
   m_TagString: Untagged
@@ -136,6 +137,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VidaJogador
   vidaMaxima: 100
   vidaAtual: 0
+--- !u!114 &-6602109067151412367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410368894989557009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 191ce5531c0f82f448da1b58a14f04fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventarioJogador
+  municao: 30
+  temCartaoAcesso: 0
 --- !u!1 &1552284059115543622
 GameObject:
   m_ObjectHideFlags: 0
