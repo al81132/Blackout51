@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Elevador ao fundo da casa da entrada do bunker.
 // Quando o jogador entra na cabina: as portas fecham (Animator do elevador, trigger "TriggerFecharPortas")
 // e o ecrã escurece com a mensagem "A descer para o bunker..." (Animator do EcraTransicao, trigger "TriggerEscurecer").
-// A chegada ao Interior fica para a próxima etapa.
+// Depois de o ecrã ficar preto, muda para a cena "Interior" (como a escotilha do Tutorial 5).
 // Precisa de um BoxCollider (Is Trigger) e de um Rigidbody (Is Kinematic).
 public class ElevadorBunker : MonoBehaviour
 {
@@ -23,6 +24,14 @@ public class ElevadorBunker : MonoBehaviour
 
             animElevador.SetTrigger("TriggerFecharPortas");
             animEcra.SetTrigger("TriggerEscurecer");
+
+            // Espera que o ecrã fique preto e muda de cena
+            Invoke("MudarCena", 2.5f);
         }
+    }
+
+    void MudarCena()
+    {
+        SceneManager.LoadScene("Interior");
     }
 }
