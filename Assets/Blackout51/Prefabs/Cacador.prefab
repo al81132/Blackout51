@@ -563,8 +563,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 2
+  MaxDistance: 40
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -690,7 +690,7 @@ MonoBehaviour:
   flashDisparo: {fileID: 0}
   rastoBala: {fileID: 4388896235001312937}
   fonteAudio: {fileID: 7179033616921084483}
-  somDisparo: {fileID: 0}
+  somDisparo: {fileID: 8300000, guid: e2f22ec5d5e8c7244b045765b2d6157a, type: 3}
   somAlerta: {fileID: 0}
 --- !u!120 &4388896235001312937
 LineRenderer:

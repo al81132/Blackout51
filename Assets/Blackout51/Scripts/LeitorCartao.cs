@@ -2,9 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Leitor de cartão ao lado da porta blindada do bunker.
-// Com o cartão de acesso, a tecla E abre a porta (Animator da porta, trigger "TriggerAbrirPorta")
-// e o ecrã fica verde; sem cartão, o ecrã fica vermelho e aparece "Acesso negado".
-// Precisa de um BoxCollider (Is Trigger) e de um Rigidbody (Is Kinematic).
+// Com o cartão de acesso, a tecla E abre a porta (Animator da porta, trigger "TriggerAbrirPorta"),
+// o ecrã fica verde, toca o bip de acesso autorizado e o som da porta.
+// Sem cartão, o ecrã fica vermelho, toca o bip de erro e aparece "Acesso negado".
+// Precisa de um BoxCollider (Is Trigger), de um Rigidbody (Is Kinematic) e de um AudioSource.
 public class LeitorCartao : MonoBehaviour
 {
     public InputActionReference interagirAction;
@@ -13,6 +14,11 @@ public class LeitorCartao : MonoBehaviour
     public Material materialAceite;
     public Material materialNegado;
 
+    public AudioClip somAceite;
+    public AudioClip somNegado;
+    public AudioSource somPorta;
+
+    private AudioSource audioLeitor;
     private bool estaDentroDoCollider = false;
     private bool portaAberta = false;
     private InventarioJogador inventario;
@@ -20,6 +26,7 @@ public class LeitorCartao : MonoBehaviour
 
     void Start()
     {
+        audioLeitor = GetComponent<AudioSource>();
         mensagens = FindAnyObjectByType<MensagensHUD>();
 
         interagirAction.action.performed += OnInteragir;
@@ -42,12 +49,15 @@ public class LeitorCartao : MonoBehaviour
         {
             portaAberta = true;
             ecra.material = materialAceite;
+            audioLeitor.PlayOneShot(somAceite);
             animPorta.SetTrigger("TriggerAbrirPorta");
+            somPorta.Play();
             mensagens.MostrarMensagem("Acesso autorizado");
         }
         else
         {
             ecra.material = materialNegado;
+            audioLeitor.PlayOneShot(somNegado);
             mensagens.MostrarMensagem("Acesso negado: precisas do cartão de acesso");
         }
     }
