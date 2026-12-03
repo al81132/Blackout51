@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 7428453444499635680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.4}
+  m_LocalPosition: {x: 0, y: 0, z: 0.29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -686,7 +686,7 @@ MonoBehaviour:
   precisaoPerto: 0.8
   precisaoLonge: 0.3
   velocidadeRotacao: 6
-  pontaArma: {fileID: 0}
+  pontaArma: {fileID: 1617156180530005953}
   flashDisparo: {fileID: 0}
   rastoBala: {fileID: 4388896235001312937}
   fonteAudio: {fileID: 7179033616921084483}

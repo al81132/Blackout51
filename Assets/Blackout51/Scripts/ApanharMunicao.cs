@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Caixa de munição que se apanha com a tecla E.
+// Carregador de munição que se apanha com a tecla E e fica guardado no inventário (máximo 3).
+// Se o inventário já tiver 3 carregadores, o carregador fica no sítio.
 // Precisa de um BoxCollider (Is Trigger) e de um Rigidbody (Is Kinematic).
 public class ApanharMunicao : MonoBehaviour
 {
     public InputActionReference interagirAction;
-    public int quantidade = 30;
 
     private bool estaDentroDoCollider = false;
     private InventarioJogador inventario;
@@ -29,8 +29,10 @@ public class ApanharMunicao : MonoBehaviour
     {
         if (estaDentroDoCollider && inventario != null)
         {
-            inventario.AdicionarMunicao(quantidade);
-            Destroy(gameObject);
+            if (inventario.ApanharCarregador())
+            {
+                Destroy(gameObject);
+            }
         }
     }
 
@@ -40,7 +42,7 @@ public class ApanharMunicao : MonoBehaviour
         {
             estaDentroDoCollider = true;
             inventario = other.GetComponent<InventarioJogador>();
-            mensagens.MostrarMensagem("Carrega em E para apanhar a munição");
+            mensagens.MostrarMensagem("Carrega em E para apanhar o carregador");
         }
     }
 

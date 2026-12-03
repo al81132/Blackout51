@@ -1,12 +1,14 @@
 using UnityEngine;
 using TMPro;
 
-// Mensagens no ecrã (ex.: "Carrega em E para abrir o baú") e ícone do cartão de acesso.
+// Mensagens no ecrã (ex.: "Carrega em E para abrir o baú"), ícone do cartão de acesso
+// e texto do inventário (carregadores e kits de vida).
 // Vai no CanvasHUD.
 public class MensagensHUD : MonoBehaviour
 {
     public TMP_Text textoMensagem;
     public GameObject iconeCartao;
+    public TMP_Text textoInventario;
     public float duracaoMensagem = 3f;
 
     private float tempoRestante = 0f;
@@ -39,5 +41,10 @@ public class MensagensHUD : MonoBehaviour
     public void MostrarCartao()
     {
         iconeCartao.SetActive(true);
+    }
+
+    public void MostrarInventario(int carregadores, int maxCarregadores, int kits, int maxKits)
+    {
+        textoInventario.text = "Carregadores: " + carregadores + "/" + maxCarregadores + "   Kits de vida: " + kits + "/" + maxKits;
     }
 }
