@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Kit de vida que se apanha com a tecla E e fica guardado no inventário (máximo 3).
-// Usa-se depois com a tecla H (ver InventarioJogador).
-// Se o inventário já tiver 3 kits, o kit fica no sítio.
-// Precisa de um BoxCollider (Is Trigger) e de um Rigidbody (Is Kinematic).
 public class ApanharVida : MonoBehaviour
 {
     public InputActionReference interagirAction;
@@ -17,13 +13,19 @@ public class ApanharVida : MonoBehaviour
     {
         mensagens = FindAnyObjectByType<MensagensHUD>();
 
-        interagirAction.action.performed += OnInteragir;
-        interagirAction.action.Enable();
+        if (interagirAction != null)
+        {
+            interagirAction.action.performed += OnInteragir;
+            interagirAction.action.Enable();
+        }
     }
 
     void OnDestroy()
     {
-        interagirAction.action.performed -= OnInteragir;
+        if (interagirAction != null)
+        {
+            interagirAction.action.performed -= OnInteragir;
+        }
     }
 
     void OnInteragir(InputAction.CallbackContext context)
@@ -39,17 +41,19 @@ public class ApanharVida : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.name == "Jogador")
+        InventarioJogador inv = other.GetComponentInParent<InventarioJogador>();
+        if (inv != null)
         {
             estaDentroDoCollider = true;
-            inventario = other.GetComponent<InventarioJogador>();
-            mensagens.MostrarMensagem("Carrega em E para apanhar o kit de vida");
+            inventario = inv;
+            if (mensagens != null)
+                mensagens.MostrarMensagem("Carrega em E para apanhar o kit de vida");
         }
     }
 
     void OnTriggerExit(Collider other)
     {
-        if (other.name == "Jogador")
+        if (other.GetComponentInParent<InventarioJogador>() != null)
         {
             estaDentroDoCollider = false;
         }

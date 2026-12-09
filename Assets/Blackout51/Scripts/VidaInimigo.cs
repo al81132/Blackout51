@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Vida de um inimigo (cacador ou, mais tarde, torreta).
+// Vida de um inimigo (cacador ou torreta).
 // Vai no objeto raiz do inimigo. A ArmaJogador procura este script no objeto atingido.
 public class VidaInimigo : MonoBehaviour
 {
@@ -13,11 +13,13 @@ public class VidaInimigo : MonoBehaviour
     public float tempoAteDesaparecer = 15f;
 
     private RoboCacador cacador;
+    private Torreta torreta;
 
     void Start()
     {
         vidaAtual = vidaMaxima;
         cacador = GetComponent<RoboCacador>();
+        torreta = GetComponent<Torreta>();
     }
 
     public void ReceberDano(float dano)
@@ -29,10 +31,14 @@ public class VidaInimigo : MonoBehaviour
 
         vidaAtual -= dano;
 
-        // Levar um tiro faz o cacador perseguir o jogador, mesmo que nao o tenha visto
+        // Levar um tiro alerta o cacador ou a torreta
         if (cacador != null)
         {
             cacador.ReceberAlerta();
+        }
+        if (torreta != null)
+        {
+            torreta.ReceberAlerta();
         }
 
         if (vidaAtual <= 0f)
@@ -49,6 +55,10 @@ public class VidaInimigo : MonoBehaviour
         if (cacador != null)
         {
             cacador.Morrer();
+        }
+        if (torreta != null)
+        {
+            torreta.Morrer();
         }
 
         if (largarAoMorrer != null)
