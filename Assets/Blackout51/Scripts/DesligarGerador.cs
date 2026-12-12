@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 // - luz: a luz verde do gerador apaga-se;
 // - som: o som de funcionamento pára e toca o som de desligar.
 // No fim avisa o ContadorGeradores, que atualiza o HUD, e desbloqueia a porta seguinte (se houver).
+// Ao desligar um gerador, dispara também o alarme global.
 // Precisa de um BoxCollider (Is Trigger), de um Rigidbody (Is Kinematic) e de um AudioSource (som em loop).
 public class DesligarGerador : MonoBehaviour
 {
@@ -53,6 +54,13 @@ public class DesligarGerador : MonoBehaviour
             {
                 portaDesbloquear.trancada = false;
                 mensagens.MostrarMensagem("Gerador desligado. Uma porta foi desbloqueada");
+            }
+
+            // Desligar um gerador dispara o alarme global
+            AlarmeGlobal alarme = FindAnyObjectByType<AlarmeGlobal>();
+            if (alarme != null)
+            {
+                alarme.Ativar();
             }
         }
     }

@@ -5,6 +5,7 @@ using UnityEngine.AI;
 // Inimigo "cacador": patrulha com NavMesh, ve o jogador (distancia + angulo + linha de visao),
 // persegue-o, para a distancia de tiro, mira e dispara. Se perder o jogador de vista durante
 // algum tempo, vai ao ultimo sitio onde o viu e volta a patrulhar.
+// Quando ve o jogador (ou leva um tiro) dispara o alarme global.
 // Vai no objeto raiz do inimigo, junto com NavMeshAgent, VidaInimigo, Animator e um CapsuleCollider.
 //
 // Parametros que o Animator Controller tem de ter (nomes exatos):
@@ -211,6 +212,14 @@ public class RoboCacador : MonoBehaviour
             {
                 fonteAudio.PlayOneShot(somAlerta);
             }
+
+            // Ser detetado dispara o alarme global
+            AlarmeGlobal alarme = FindAnyObjectByType<AlarmeGlobal>();
+            if (alarme != null)
+            {
+                alarme.Ativar();
+            }
+
             MudarEstado(Estado.Perseguicao);
         }
     }

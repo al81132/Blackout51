@@ -54,5 +54,12 @@ public class VidaJogador : MonoBehaviour
         cc.enabled = true;
 
         vidaAtual = vidaMaxima;
+
+        // Penalização de tempo na autodestruição (só existe na cena Interior)
+        Autodestruicao autodestruicao = FindAnyObjectByType<Autodestruicao>();
+        if (autodestruicao != null)
+        {
+            autodestruicao.PenalizarMorte();
+        }
     }
 }
