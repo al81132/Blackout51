@@ -1,20 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Gerador das salas do bunker. Com a tecla E o jogador desliga-o:
-// - animação: o Animator (GeradorController) passa de "GeradorLigado" (a vibrar) para "GeradorDesligar"
-//   (a alavanca desce e a vibração pára) com o trigger "TriggerDesligar";
-// - luz: a luz verde do gerador apaga-se;
-// - som: o som de funcionamento pára e toca o som de desligar.
-// No fim avisa o ContadorGeradores, que atualiza o HUD, e desbloqueia a porta seguinte (se houver).
-// Ao desligar um gerador, dispara também o alarme global.
-// Precisa de um BoxCollider (Is Trigger), de um Rigidbody (Is Kinematic) e de um AudioSource (som em loop).
 public class DesligarGerador : MonoBehaviour
 {
     public InputActionReference interagirAction;
     public Light luzGerador;
     public AudioClip somDesligar;
     public AbrirPortaIndustrial portaDesbloquear;
+
+    [Header("Lasers ou objetos a desligar com este gerador")]
+    public GameObject[] objetosDesligar;
 
     private Animator anim;
     private AudioSource som;
@@ -30,13 +25,19 @@ public class DesligarGerador : MonoBehaviour
         mensagens = FindAnyObjectByType<MensagensHUD>();
         contador = FindAnyObjectByType<ContadorGeradores>();
 
-        interagirAction.action.performed += OnInteragir;
-        interagirAction.action.Enable();
+        if (interagirAction != null)
+        {
+            interagirAction.action.performed += OnInteragir;
+            interagirAction.action.Enable();
+        }
     }
 
     void OnDestroy()
     {
-        interagirAction.action.performed -= OnInteragir;
+        if (interagirAction != null)
+        {
+            interagirAction.action.performed -= OnInteragir;
+        }
     }
 
     void OnInteragir(InputAction.CallbackContext context)
@@ -44,16 +45,33 @@ public class DesligarGerador : MonoBehaviour
         if (estaDentroDoCollider && !desligado)
         {
             desligado = true;
-            anim.SetTrigger("TriggerDesligar");
-            luzGerador.enabled = false;
-            som.Stop();
-            som.PlayOneShot(somDesligar);
-            contador.GeradorDesligado();
+            if (anim != null) anim.SetTrigger("TriggerDesligar");
+            if (luzGerador != null) luzGerador.enabled = false;
+            if (som != null)
+            {
+                som.Stop();
+                if (somDesligar != null) som.PlayOneShot(somDesligar);
+            }
+
+            // Desliga os lasers das camaras associados a este gerador
+            if (objetosDesligar != null)
+            {
+                foreach (GameObject obj in objetosDesligar)
+                {
+                    if (obj != null)
+                    {
+                        obj.SetActive(false);
+                    }
+                }
+            }
+
+            if (contador != null) contador.GeradorDesligado();
 
             if (portaDesbloquear != null)
             {
                 portaDesbloquear.trancada = false;
-                mensagens.MostrarMensagem("Gerador desligado. Uma porta foi desbloqueada");
+                if (mensagens != null)
+                    mensagens.MostrarMensagem("Gerador desligado. Uma porta foi desbloqueada");
             }
 
             // Desligar um gerador dispara o alarme global
@@ -67,10 +85,10 @@ public class DesligarGerador : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.name == "Jogador")
+        if (other.GetComponentInParent<VidaJogador>() != null)
         {
             estaDentroDoCollider = true;
-            if (!desligado)
+            if (!desligado && mensagens != null)
             {
                 mensagens.MostrarMensagem("Carrega em E para desligar o gerador");
             }
@@ -79,7 +97,7 @@ public class DesligarGerador : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (other.name == "Jogador")
+        if (other.GetComponentInParent<VidaJogador>() != null)
         {
             estaDentroDoCollider = false;
         }
