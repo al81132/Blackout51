@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 
 public class Autodestruicao : MonoBehaviour
@@ -33,7 +32,13 @@ public class Autodestruicao : MonoBehaviour
         {
             tempoRestante = 0f;
             ativa = false;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            textoTempo.text = "AUTODESTRUIÇÃO 00:00";
+
+            ControladorGameOver gameOver = FindAnyObjectByType<ControladorGameOver>();
+            if (gameOver != null)
+            {
+                gameOver.MostrarGameOver("O tempo da autodestruição esgotou-se!");
+            }
             return;
         }
 
